@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Log Scanner output",
+    "description": "Regex matches found in the logs of the scanned Apify runs (from `runIdsOrUrls` and/or all runs of `actorOrTaskId` within `dateFrom`/`dateTo`) or in text files at the given URLs, stored in the default dataset.",
+    "properties": {
+        "matches": {
+            "type": "string",
+            "title": "Log matches",
+            "description": "One item per (log line, regex) match: a line matching several regexes produces several items, and logs without matches produce none. Each item has fields: `lineText` (full text of the matching log line), `line` (0-based line index within the log), `matches` (result of JavaScript `String.match()`: the matched text followed by any capture groups, or all matched substrings if the regex has the `g` flag), `regex` (the regex as a string, e.g. `/Error/`), `runId` (the run ID or text-file URL the log came from), `runStartedAt` and `runFinishedAt` (run start/finish timestamps; only present for runs found via `actorOrTaskId`, otherwise absent).",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
